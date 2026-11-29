@@ -113,54 +113,324 @@ function X(q, c, m){
   o[c] = '[Resposta certa]';
   return {q:q, o:o, c:c, m:m};
 }
-const ROUND1 = { t:'Alfândega da maioridade', qs:[
-  P('Com quantos anos é possível tirar a carteira de motorista (CNH) no Brasil?',['16 anos','18 anos','17 anos','21 anos'],1,'Agora é oficial: {nome} já pode entrar na fila do Detran. Que os cones estejam preparados!'),
-  P('No Brasil, a partir de que idade o jovem já pode votar, se quiser?',['14 anos','18 anos','16 anos','17 anos'],2,'O título de eleitor pode chegar cedo, mas a obrigação só vem depois…'),
-  P('E a partir de que idade o voto passa a ser obrigatório no Brasil?',['18 anos','16 anos','21 anos','25 anos'],0,'Aos 16 pode, aos 18 deve. Agora a opinião de {nome} também vale nas urnas.'),
-  P('Quantos dias, mais ou menos, alguém já viveu ao completar 18 anos?',['5.840','6.574','7.300','4.380'],1,'Mais de 6.500 dias de viagem até aqui. E a melhor parte do roteiro ainda nem começou.'),
-  P('Qual é o código do aeroporto do Galeão, no Rio de Janeiro?',['RIO','GAL','GIG','SDU'],2,'GIG, de Galeão. (SDU é o Santos Dumont, o aeroporto do centro do Rio.)'),
-  P('Qual é o aeroporto mais movimentado do Brasil?',['Guarulhos (SP)','Galeão (RJ)','Brasília (DF)','Congonhas (SP)'],0,'Guarulhos, em São Paulo: o maior portão de embarque do país.'),
-  P('Quantos estados tem o Brasil?',['27 estados','26 estados e o Distrito Federal','25 estados e o Distrito Federal','28 estados'],1,'São 26 estados e o DF: um país inteiro esperando as próximas viagens de {nome}.'),
-  P('De que cor é a capa do passaporte brasileiro atual?',['Verde','Vinho','Azul','Preto'],2,'Azul, desde 2015, o mesmo azul deste quiz. (Antes, a capa era verde.)'),
-  P('No avião, onde costuma ficar o assento 18A?',['No corredor','No meio','Na janela','Na saída de emergência'],2,'Na janela, claro: o melhor lugar para ver a vida adulta chegando.'),
-  P('Pelo Código Civil brasileiro, o que muda aos 18 anos?',['A pessoa pode praticar sozinha todos os atos da vida civil','Só passa a poder votar','Só passa a poder viajar sozinha','Nada muda'],0,'Contratos, viagens, decisões: a partir de agora, {nome} assina embaixo. Com responsabilidade!')
-]};
-const ROUND2 = { t:'Dados do passageiro', qs:[
-  X('Em que cidade {nome} nasceu?',2,'Toda grande viagem tem um ponto de partida. O de {nome} foi aqui.'),
-  X('Qual era o apelido de {nome} quando criança?',0,'Alguns apelidos ficam no passado. Outros embarcam junto para a vida adulta.'),
-  X('Qual foi a primeira palavra de {nome}?',3,'Ninguém imaginava quantas palavras viriam depois dessa…'),
-  X('Qual era o desenho ou brinquedo favorito de {nome} na infância?',1,'Bagagem de mão da infância: dessa ninguém se desfaz.'),
-  X('Qual foi a maior travessura de {nome} quando era pequeno?',2,'O caso já prescreveu. Mas a família nunca esquece.'),
-  X('Qual é a comida favorita de {nome}?',0,'Serviço de bordo garantido: esse prato nunca pode faltar.')
-]};
-const ROUND3 = { t:'Manual de sobrevivência da vida adulta', qs:[
-  P('O que significa a sigla CPF?',['Certidão de Pessoa Física','Cadastro de Pessoas Físicas','Controle Pessoal Federal','Carteira de Pessoa Física'],1,'O número mais pedido da vida adulta. Melhor decorar logo!'),
-  P('Quando os homens precisam fazer o alistamento militar no Brasil?',['Aos 16 anos','Só se forem convocados','No ano em que completam 18 anos','Aos 21 anos'],2,'Esse compromisso chegou junto com o bolo, {nome}: alistamento no ano dos 18!'),
-  P('Qual categoria da CNH permite dirigir carro de passeio?',['A','B','C','D'],1,'Categoria A é moto, B é carro. As outras ficam para caminhão e ônibus.'),
-  P('Por quanto tempo vale a primeira habilitação, a Permissão para Dirigir?',['6 meses','1 ano','5 anos','10 anos'],1,'Um ano de teste: dirigir com cuidado agora vale a CNH definitiva depois.'),
-  P('Quantos dias de férias por ano tem quem trabalha com carteira assinada?',['15 dias','20 dias','30 dias','45 dias'],2,'Trinta dias de férias: é bom já ir sonhando com o destino.'),
-  P('O que é o 13º salário?',['Um bônus para quem nunca faltou','Um salário a mais pago no fim do ano','O salário do 13º mês de trabalho','Um desconto no imposto'],1,'O 13º é o melhor amigo das compras de Natal.'),
-  P('O que significa a sigla FGTS?',['Fundo de Garantia do Tempo de Serviço','Fundo Geral do Trabalho e Salário','Financiamento Garantido do Trabalhador','Fundo de Gastos com Trabalho e Saúde'],0,'Um dinheirinho guardado a cada mês de trabalho, que um dia faz diferença.'),
-  P('Qual número se liga para chamar o SAMU?',['190','193','192','199'],2,'192 é o SAMU. A polícia é 190 e os bombeiros, 193. Vale salvar no celular!'),
-  P('O que são juros compostos?',['Juros que só o banco cobra','Juros que rendem também sobre os juros anteriores','Juros cobrados uma única vez','Juros que diminuem com o tempo'],1,'Juros sobre juros: no investimento é ótimo, na fatura do cartão é um pesadelo.'),
-  P('Quem criou o Pix?',['A Caixa Econômica Federal','O Banco do Brasil','A Receita Federal','O Banco Central do Brasil'],3,'O Pix é do Banco Central. Agora só falta {nome} aprender a cobrar a galera que deve!')
-]};
 const DEFAULT = {
-  nome: 'Gustavo',
-  rounds: [ROUND1, ROUND2, ROUND3],
-  messages: [
-    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'},
-    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'},
-    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'},
-    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'}
-  ],
-  seconds: 30,
-  min: 5,
-  max: 20,
-  margem: 3
+ "nome": "Gustavo",
+ "rounds": [
+  {
+   "t": "Alfândega da maioridade",
+   "qs": [
+    {
+     "q": "Com quantos anos é possível tirar a carteira de motorista (CNH) no Brasil?",
+     "o": [
+      "16 anos",
+      "18 anos",
+      "17 anos",
+      "21 anos"
+     ],
+     "c": 1,
+     "m": "Agora é oficial: {nome} já pode entrar na fila do Detran. Que os cones estejam preparados!"
+    },
+    {
+     "q": "No Brasil, a partir de que idade o jovem já pode votar, se quiser?",
+     "o": [
+      "14 anos",
+      "18 anos",
+      "16 anos",
+      "17 anos"
+     ],
+     "c": 2,
+     "m": "O título de eleitor pode chegar cedo, mas a obrigação só vem depois…"
+    },
+    {
+     "q": "E a partir de que idade o voto passa a ser obrigatório no Brasil?",
+     "o": [
+      "18 anos",
+      "16 anos",
+      "21 anos",
+      "25 anos"
+     ],
+     "c": 0,
+     "m": "Aos 16 pode, aos 18 deve. Agora a opinião de {nome} também vale nas urnas."
+    },
+    {
+     "q": "Quantos dias, mais ou menos, alguém já viveu ao completar 18 anos?",
+     "o": [
+      "5.840",
+      "6.574",
+      "7.300",
+      "4.380"
+     ],
+     "c": 1,
+     "m": "Mais de 6.500 dias de viagem até aqui. E a melhor parte do roteiro ainda nem começou."
+    },
+    {
+     "q": "Qual é o código do aeroporto do Galeão, no Rio de Janeiro?",
+     "o": [
+      "RIO",
+      "GAL",
+      "GIG",
+      "SDU"
+     ],
+     "c": 2,
+     "m": "GIG, de Galeão. (SDU é o Santos Dumont, o aeroporto do centro do Rio.)"
+    },
+    {
+     "q": "Qual é o aeroporto mais movimentado do Brasil?",
+     "o": [
+      "Guarulhos (SP)",
+      "Galeão (RJ)",
+      "Brasília (DF)",
+      "Congonhas (SP)"
+     ],
+     "c": 0,
+     "m": "Guarulhos, em São Paulo: o maior portão de embarque do país."
+    },
+    {
+     "q": "Quantos estados tem o Brasil?",
+     "o": [
+      "27 estados",
+      "26 estados e o Distrito Federal",
+      "25 estados e o Distrito Federal",
+      "28 estados"
+     ],
+     "c": 1,
+     "m": "São 26 estados e o DF: um país inteiro esperando as próximas viagens de {nome}."
+    },
+    {
+     "q": "De que cor é a capa do passaporte brasileiro atual?",
+     "o": [
+      "Verde",
+      "Vinho",
+      "Azul",
+      "Preto"
+     ],
+     "c": 2,
+     "m": "Azul, desde 2015, o mesmo azul deste quiz. (Antes, a capa era verde.)"
+    },
+    {
+     "q": "No avião, onde costuma ficar o assento 18A?",
+     "o": [
+      "No corredor",
+      "No meio",
+      "Na janela",
+      "Na saída de emergência"
+     ],
+     "c": 2,
+     "m": "Na janela, claro: o melhor lugar para ver a vida adulta chegando."
+    },
+    {
+     "q": "Pelo Código Civil brasileiro, o que muda aos 18 anos?",
+     "o": [
+      "A pessoa pode praticar sozinha todos os atos da vida civil",
+      "Só passa a poder votar",
+      "Só passa a poder viajar sozinha",
+      "Nada muda"
+     ],
+     "c": 0,
+     "m": "Contratos, viagens, decisões: a partir de agora, {nome} assina embaixo. Com responsabilidade!"
+    }
+   ]
+  },
+  {
+   "t": "Dados do passageiro",
+   "qs": [
+    {
+     "q": "Em que município {nome} nasceu?",
+     "o": [
+      "São João de Meriti",
+      "Pavuna",
+      "Rio de Janeiro",
+      "Caxias"
+     ],
+     "c": 2,
+     "m": "Toda grande viagem tem um ponto de partida. O de {nome} foi aqui."
+    },
+    {
+     "q": "Que frase mítica pertence ao aniversariante?",
+     "o": [
+      "Me bate, pai! Me bate pai!",
+      "Eu sou o cara pra você",
+      "Esse cara sou eu",
+      "Para Lalay!"
+     ],
+     "c": 0,
+     "m": "Algumas frases nunca serão esquecidas (e nunca te deixaremos esquecer)"
+    },
+    {
+     "q": "Qual foi a primeira palavra de {nome}?",
+     "o": [
+      "Lalay",
+      "Papa",
+      "Mama",
+      "Buff"
+     ],
+     "c": 3,
+     "m": "Ninguém imaginava quantas palavras viriam depois dessa…"
+    },
+    {
+     "q": "Qual era o desenho ou brinquedo favorito de {nome} na infância?",
+     "o": [
+      "Um carrinho",
+      "Baldes para fazer bateria",
+      "Tavinho",
+      "A moto"
+     ],
+     "c": 1,
+     "m": "Bagagem de mão da infância: dessa ninguém se desfaz."
+    },
+    {
+     "q": "Qual foi a maior travessura de {nome} quando era pequeno?",
+     "o": [
+      "Dormir na casa de um amigo",
+      "Se perder no shopping",
+      "Molhar papel higiênico e entupir o banheiro do colégio",
+      "Cair de bicicleta"
+     ],
+     "c": 2,
+     "m": "O caso já prescreveu. Mas a família nunca esquece."
+    }
+   ]
+  },
+  {
+   "t": "Manual de sobrevivência da vida adulta",
+   "qs": [
+    {
+     "q": "O que significa a sigla CPF?",
+     "o": [
+      "Certidão de Pessoa Física",
+      "Cadastro de Pessoas Físicas",
+      "Controle Pessoal Federal",
+      "Carteira de Pessoa Física"
+     ],
+     "c": 1,
+     "m": "O número mais pedido da vida adulta. Melhor decorar logo!"
+    },
+    {
+     "q": "Quando os homens precisam fazer o alistamento militar no Brasil?",
+     "o": [
+      "Aos 16 anos",
+      "Só se forem convocados",
+      "No ano em que completam 18 anos",
+      "Aos 21 anos"
+     ],
+     "c": 2,
+     "m": "Esse compromisso chegou junto com o bolo, {nome}: alistamento no ano dos 18!"
+    },
+    {
+     "q": "Qual categoria da CNH permite dirigir carro de passeio?",
+     "o": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "c": 1,
+     "m": "Categoria A é moto, B é carro. As outras ficam para caminhão e ônibus."
+    },
+    {
+     "q": "Por quanto tempo vale a primeira habilitação, a Permissão para Dirigir?",
+     "o": [
+      "6 meses",
+      "1 ano",
+      "5 anos",
+      "10 anos"
+     ],
+     "c": 1,
+     "m": "Um ano de teste: dirigir com cuidado agora vale a CNH definitiva depois."
+    },
+    {
+     "q": "Quantos dias de férias por ano tem quem trabalha com carteira assinada?",
+     "o": [
+      "15 dias",
+      "20 dias",
+      "30 dias",
+      "45 dias"
+     ],
+     "c": 2,
+     "m": "Trinta dias de férias: é bom já ir sonhando com o destino."
+    },
+    {
+     "q": "O que é o 13º salário?",
+     "o": [
+      "Um bônus para quem nunca faltou",
+      "Um salário a mais pago no fim do ano",
+      "O salário do 13º mês de trabalho",
+      "Um desconto no imposto"
+     ],
+     "c": 1,
+     "m": "O 13º é o melhor amigo das compras de Natal."
+    },
+    {
+     "q": "O que significa a sigla FGTS?",
+     "o": [
+      "Fundo de Garantia do Tempo de Serviço",
+      "Fundo Geral do Trabalho e Salário",
+      "Financiamento Garantido do Trabalhador",
+      "Fundo de Gastos com Trabalho e Saúde"
+     ],
+     "c": 0,
+     "m": "Um dinheirinho guardado a cada mês de trabalho, que um dia faz diferença."
+    },
+    {
+     "q": "Qual número se liga para chamar o SAMU?",
+     "o": [
+      "190",
+      "193",
+      "192",
+      "199"
+     ],
+     "c": 2,
+     "m": "192 é o SAMU. A polícia é 190 e os bombeiros, 193. Vale salvar no celular!"
+    },
+    {
+     "q": "O que são juros compostos?",
+     "o": [
+      "Juros que só o banco cobra",
+      "Juros que rendem também sobre os juros anteriores",
+      "Juros cobrados uma única vez",
+      "Juros que diminuem com o tempo"
+     ],
+     "c": 1,
+     "m": "Juros sobre juros: no investimento é ótimo, na fatura do cartão é um pesadelo."
+    },
+    {
+     "q": "Quem criou o Pix?",
+     "o": [
+      "A Caixa Econômica Federal",
+      "O Banco do Brasil",
+      "A Receita Federal",
+      "O Banco Central do Brasil"
+     ],
+     "c": 3,
+     "m": "O Pix é do Banco Central. Agora só falta {nome} aprender a cobrar a galera que deve!"
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "de": "[Nome do convidado]",
+   "t": "[Escreva aqui uma mensagem de bordo para {nome}]"
+  },
+  {
+   "de": "[Nome do convidado]",
+   "t": "[Escreva aqui uma mensagem de bordo para {nome}]"
+  },
+  {
+   "de": "[Nome do convidado]",
+   "t": "[Escreva aqui uma mensagem de bordo para {nome}]"
+  },
+  {
+   "de": "[Nome do convidado]",
+   "t": "[Escreva aqui uma mensagem de bordo para {nome}]"
+  }
+ ],
+ "seconds": 45,
+ "min": 5,
+ "max": 20,
+ "margem": 3
 };
-const KEY = 'quiz-passageiro-18-v5';
-const OLD_KEYS = ['quiz-passageiro-18-v4', 'quiz-passageiro-18-v3', 'quiz-passageiro-18-v2', 'quiz-passageiro-18-v1'];
+const KEY = 'quiz-passageiro-18-gus-v1';
 const LETTERS = ['A','B','C','D'];
 
 /* ---------- estado ---------- */
@@ -174,23 +444,6 @@ function clone(x){ return JSON.parse(JSON.stringify(x)); }
 function strip(r){ return {t:r.t, qs:r.qs.map(function(q){ return {q:q.q, o:q.o, c:q.c, m:q.m}; })}; }
 function load(){
   try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (d && d.rounds) return Object.assign(clone(DEFAULT), d); } } catch(e){}
-  /* traz o que já foi preenchido nas versões anteriores (nome, recados, valores e as respostas da rodada 2) */
-  try {
-    let d = null;
-    for (let i = 0; i < OLD_KEYS.length; i++){
-      const o = localStorage.getItem(OLD_KEYS[i]);
-      if (!o) continue;
-      const old = JSON.parse(o);
-      if (!d){
-        d = clone(DEFAULT);
-        if (old.nome && old.nome !== '[NOME]') d.nome = old.nome;
-        if (old.messages) d.messages = old.messages;
-        ['seconds','min','max','margem'].forEach(function(k){ if (old[k] != null) d[k] = old[k]; });
-      }
-      if (old.rounds && old.rounds[1] && old.rounds[1].t !== 'Mochilão pelo Brasil'){ d.rounds[1] = strip(old.rounds[1]); break; }
-    }
-    if (d) return d;
-  } catch(e){}
   return clone(DEFAULT);
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} }

@@ -11,11 +11,13 @@ Só o aniversariante joga. Cada resposta certa enche o "cofre de viagem", e o va
 
 Mínimo, máximo, margem de erro e tempo por pergunta podem ser mudados na tela de check-in.
 
-## Rodadas (26 perguntas)
+## Rodadas (25 perguntas, 45 segundos cada)
 
 1. **Alfândega da maioridade** – 10 perguntas sobre fazer 18 anos no Brasil e sobre viagens.
-2. **Dados do passageiro** – 6 perguntas sobre o próprio Gustavo (cidade onde nasceu, apelido, primeira palavra, desenho favorito, maior travessura e comida favorita). As respostas são preenchidas em "Editar perguntas e recados"; enquanto tiverem [colchetes], essas perguntas ficam fora do jogo.
+2. **Dados do passageiro** – 5 perguntas sobre o próprio Gustavo.
 3. **Manual de sobrevivência da vida adulta** – 10 perguntas sobre documentos, trabalho e dinheiro.
+
+Com 25 perguntas, cada acerto vale cerca de 0,68 € e ele ganha os 20 € acertando 22 ou mais.
 
 ## Como jogar
 
