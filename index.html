@@ -125,15 +125,13 @@ const ROUND1 = { t:'Alfândega da maioridade', qs:[
   P('No avião, onde costuma ficar o assento 18A?',['No corredor','No meio','Na janela','Na saída de emergência'],2,'Na janela, claro: o melhor lugar para ver a vida adulta chegando.'),
   P('Pelo Código Civil brasileiro, o que muda aos 18 anos?',['A pessoa pode praticar sozinha todos os atos da vida civil','Só passa a poder votar','Só passa a poder viajar sozinha','Nada muda'],0,'Contratos, viagens, decisões: a partir de agora, {nome} assina embaixo. Com responsabilidade!')
 ]};
-const ROUND2 = { t:'Mochilão pelo Brasil', qs:[
-  P('Em que estado ficam os Lençóis Maranhenses?',['Ceará','Piauí','Maranhão','Bahia'],2,'O nome já entregava: Maranhão! Dunas e lagoas azuis esperando a primeira viagem de {nome}.'),
-  P('Em que estado brasileiro ficam as Cataratas do Iguaçu?',['Paraná','Santa Catarina','Mato Grosso do Sul','São Paulo'],0,'Foz do Iguaçu, no Paraná: um destino para ir com capa de chuva.'),
-  P('Em que ano Brasília foi inaugurada?',['1950','1964','1970','1960'],3,'Brasília nasceu em 1960. Uma capital planejada, como a vida adulta deveria ser (às vezes).'),
-  P('Qual é o maior estado do Brasil em área?',['Pará','Amazonas','Mato Grosso','Minas Gerais'],1,'O Amazonas é gigante: cabem vários países europeus dentro dele.'),
-  P('Em qual morro fica o Cristo Redentor?',['Pão de Açúcar','Morro da Urca','Corcovado','Dois Irmãos'],2,'No Corcovado, de braços abertos, como a família recebendo {nome} na vida adulta.'),
-  P('Qual é o maior rio que corre inteiramente em território brasileiro?',['Rio São Francisco','Rio Amazonas','Rio Paraná','Rio Tocantins'],0,'O Velho Chico! (O Amazonas é maior, mas nasce no Peru.)'),
-  P('A ilha de Fernando de Noronha pertence a qual estado?',['Rio Grande do Norte','Paraíba','Bahia','Pernambuco'],3,'Pernambuco! Um paraíso que fica de sugestão para a viagem de formatura.'),
-  P('Qual é o ponto mais alto do Brasil?',['Pico da Bandeira','Pico da Neblina','Monte Roraima','Pedra da Gávea'],1,'O Pico da Neblina, no Amazonas, com quase 3.000 metros. Lá de cima, a vida adulta parece pequena.')
+const ROUND2 = { t:'Dados do passageiro', qs:[
+  X('Em que cidade {nome} nasceu?',2,'Toda grande viagem tem um ponto de partida. O de {nome} foi aqui.'),
+  X('Qual era o apelido de {nome} quando criança?',0,'Alguns apelidos ficam no passado. Outros embarcam junto para a vida adulta.'),
+  X('Qual foi a primeira palavra de {nome}?',3,'Ninguém imaginava quantas palavras viriam depois dessa…'),
+  X('Qual era o desenho ou brinquedo favorito de {nome} na infância?',1,'Bagagem de mão da infância: dessa ninguém se desfaz.'),
+  X('Qual foi a maior travessura de {nome} quando era pequeno?',2,'O caso já prescreveu. Mas a família nunca esquece.'),
+  X('Qual é a comida favorita de {nome}?',0,'Serviço de bordo garantido: esse prato nunca pode faltar.')
 ]};
 const ROUND3 = { t:'Manual de sobrevivência da vida adulta', qs:[
   P('O que significa a sigla CPF?',['Certidão de Pessoa Física','Cadastro de Pessoas Físicas','Controle Pessoal Federal','Carteira de Pessoa Física'],1,'O número mais pedido da vida adulta. Melhor decorar logo!'),
@@ -161,8 +159,8 @@ const DEFAULT = {
   max: 20,
   margem: 3
 };
-const KEY = 'quiz-passageiro-18-v4';
-const OLD_KEYS = ['quiz-passageiro-18-v3', 'quiz-passageiro-18-v2', 'quiz-passageiro-18-v1'];
+const KEY = 'quiz-passageiro-18-v5';
+const OLD_KEYS = ['quiz-passageiro-18-v4', 'quiz-passageiro-18-v3', 'quiz-passageiro-18-v2', 'quiz-passageiro-18-v1'];
 const LETTERS = ['A','B','C','D'];
 
 /* ---------- estado ---------- */
@@ -176,17 +174,22 @@ function clone(x){ return JSON.parse(JSON.stringify(x)); }
 function strip(r){ return {t:r.t, qs:r.qs.map(function(q){ return {q:q.q, o:q.o, c:q.c, m:q.m}; })}; }
 function load(){
   try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (d && d.rounds) return Object.assign(clone(DEFAULT), d); } } catch(e){}
-  /* traz o que já foi preenchido nas versões anteriores: nome, recados e tempo */
+  /* traz o que já foi preenchido nas versões anteriores (nome, recados, valores e as respostas da rodada 2) */
   try {
+    let d = null;
     for (let i = 0; i < OLD_KEYS.length; i++){
       const o = localStorage.getItem(OLD_KEYS[i]);
       if (!o) continue;
-      const old = JSON.parse(o), d = clone(DEFAULT);
-      if (old.nome && old.nome !== '[NOME]') d.nome = old.nome;
-      if (old.messages) d.messages = old.messages;
-      if (old.seconds != null) d.seconds = old.seconds;
-      return d;
+      const old = JSON.parse(o);
+      if (!d){
+        d = clone(DEFAULT);
+        if (old.nome && old.nome !== '[NOME]') d.nome = old.nome;
+        if (old.messages) d.messages = old.messages;
+        ['seconds','min','max','margem'].forEach(function(k){ if (old[k] != null) d[k] = old[k]; });
+      }
+      if (old.rounds && old.rounds[1] && old.rounds[1].t !== 'Mochilão pelo Brasil'){ d.rounds[1] = strip(old.rounds[1]); break; }
     }
+    if (d) return d;
   } catch(e){}
   return clone(DEFAULT);
 }

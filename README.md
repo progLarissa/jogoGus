@@ -11,10 +11,10 @@ Só o aniversariante joga. Cada resposta certa enche o "cofre de viagem", e o va
 
 Mínimo, máximo, margem de erro e tempo por pergunta podem ser mudados na tela de check-in.
 
-## Rodadas (28 perguntas)
+## Rodadas (26 perguntas)
 
 1. **Alfândega da maioridade** – 10 perguntas sobre fazer 18 anos no Brasil e sobre viagens.
-2. **Mochilão pelo Brasil** – 8 perguntas sobre lugares do Brasil.
+2. **Dados do passageiro** – 6 perguntas sobre o próprio Gustavo (cidade onde nasceu, apelido, primeira palavra, desenho favorito, maior travessura e comida favorita). As respostas são preenchidas em "Editar perguntas e recados"; enquanto tiverem [colchetes], essas perguntas ficam fora do jogo.
 3. **Manual de sobrevivência da vida adulta** – 10 perguntas sobre documentos, trabalho e dinheiro.
 
 ## Como jogar
