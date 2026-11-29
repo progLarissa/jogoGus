@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câmbio da vida adulta · Quiz do Voo 18</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#0D1B33; --bg2:#14284B; --bg3:#1C3560;
+  --gold:#D4AF5A; --gold-soft:rgba(212,175,90,.16); --line:rgba(212,175,90,.45);
+  --cream:#F6F0E1; --muted:#C9CFDA; --red:#E07A5F;
+  --serif:'Cinzel',Georgia,serif; --sans:'Space Grotesk',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+html{font-size:clamp(12px,1.05vw,40px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(rgba(212,175,90,.13) 1.5px,transparent 1.7px);background-size:30px 30px;color:var(--cream);font-family:var(--sans);overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 5rem;gap:1.4rem}
+.label{margin:0;font-family:var(--mono);font-size:1.2rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.title{margin:0;font-family:var(--serif);font-weight:900;font-size:5.2rem;line-height:1.05;color:var(--gold)}
+.title.md{font-size:4rem}
+.title.xl{font-size:8rem}
+.es{margin:0;font-size:1.6rem;color:var(--muted)}
+.body{margin:0;font-size:1.6rem;line-height:1.5;color:var(--muted);max-width:60rem}
+.row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.btn{border:2px solid var(--gold);background:transparent;color:var(--cream);padding:.85rem 2rem;border-radius:999px;font-size:1.25rem;font-weight:500;min-height:44px;letter-spacing:.04em}
+.btn:hover,.btn:focus-visible{background:var(--gold-soft);outline:none}
+.btn.primary{background:var(--gold);color:var(--bg);font-weight:700}
+.btn.primary:hover,.btn.primary:focus-visible{background:#E3C27A}
+.btn.small{padding:.5rem 1.2rem;font-size:1rem}
+.btn.ghost{border-color:rgba(201,207,218,.5)}
+.hint{font-family:var(--mono);font-size:.95rem;color:var(--muted);letter-spacing:.08em}
+.route{width:min(56rem,90vw);height:auto;display:block}
+.rule{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.rule div{border:2px dashed var(--line);border-radius:1rem;padding:.9rem 1.5rem;min-width:12rem}
+.rule b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--gold)}
+.rule span{font-family:var(--mono);font-size:.9rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+
+/* pergunta */
+.qwrap{min-height:100vh;display:flex;flex-direction:column;padding:2rem 4.5rem 1.6rem;gap:1.3rem}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.topbar .label{font-size:1.05rem}
+.right{display:flex;align-items:center;gap:1.6rem}
+.vault{border:2px solid var(--gold);border-radius:1rem;padding:.5rem 1.2rem;text-align:center;min-width:9.5rem}
+.vault span{display:block;font-family:var(--mono);font-size:.8rem;letter-spacing:.15em;color:var(--muted)}
+.vault b{font-family:var(--sans);font-size:2rem;color:var(--gold)}
+.vault.bump{animation:bump .6s ease}
+@keyframes bump{40%{transform:scale(1.15)}}
+.timer{position:relative;width:6.2rem;height:6.2rem;flex:0 0 auto}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:1.9rem;color:var(--gold)}
+.timer.out span{color:var(--red)}
+.timer.out circle.fg{stroke:var(--red)}
+.qtext{margin:0;font-weight:700;font-size:3.1rem;line-height:1.2;text-align:center;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;width:100%;max-width:78rem;margin:0 auto}
+.opt{display:flex;align-items:center;gap:1.2rem;border:2px solid var(--line);background:var(--bg2);border-radius:1.1rem;padding:1.15rem 1.5rem;font-size:1.9rem;font-weight:500;text-align:left;min-height:5.4rem;transition:opacity .3s,background .3s,border-color .2s}
+button.opt:hover,button.opt:focus-visible{border-color:var(--gold);outline:none}
+.opt .lt{flex:0 0 3rem;height:3rem;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:1.4rem;color:var(--gold)}
+.opt.picked{border:4px solid var(--cream);background:var(--bg3)}
+.opt.picked .lt{background:var(--gold);color:var(--bg)}
+.opt.right{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.opt.right .lt{border-color:var(--bg);color:var(--bg);background:transparent}
+.opt.miss{border:4px solid var(--red);opacity:.8}
+.opt.wrong{opacity:.32}
+.verdict{margin:0;text-align:center;font-family:var(--serif);font-weight:900;font-size:2.4rem}
+.verdict.ok{color:var(--gold)}
+.verdict.no{color:var(--red)}
+.msgcard{max-width:70rem;margin:0 auto;border:2px dashed var(--gold);border-radius:1.1rem;padding:1.2rem 2rem;display:flex;align-items:center;gap:1.6rem;text-align:left}
+.stamp{flex:0 0 auto;width:6rem;height:6rem;border-radius:50%;border:3px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);color:var(--gold);font-family:var(--mono);font-size:.7rem;letter-spacing:.1em}
+.stamp b{font-family:var(--serif);font-size:1.9rem;line-height:1}
+.msgcard p{margin:0;font-size:1.6rem;line-height:1.45}
+.bottom{display:flex;justify-content:center;gap:1rem;margin-top:auto}
+.quote{margin:0;font-family:var(--serif);font-weight:700;font-size:3rem;line-height:1.3;max-width:62rem;text-wrap:balance}
+.from{margin:0;font-size:1.6rem;color:var(--gold)}
+
+/* configuração e edição */
+.panel{max-width:62rem;margin:0 auto;padding:3rem 2rem 5rem;display:flex;flex-direction:column;gap:1.6rem;text-align:left;font-size:1.1rem}
+.panel h2{margin:0;font-family:var(--serif);font-size:2.4rem;color:var(--gold)}
+.panel h3{margin:0;font-family:var(--serif);font-size:1.6rem;color:var(--gold)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1.3rem 1.5rem;display:flex;flex-direction:column;gap:.8rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field label,.flabel{font-family:var(--mono);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+input[type=text],input[type=number],textarea,select{background:var(--bg);border:1px solid rgba(201,207,218,.4);border-radius:.6rem;padding:.65rem .8rem;font-size:1.1rem;width:100%;min-height:44px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{resize:vertical;min-height:4.5rem}
+.optrow{display:flex;align-items:center;gap:.7rem}
+.optrow input[type=radio]{width:1.4rem;height:1.4rem;accent-color:var(--gold);flex:0 0 auto}
+.badge{align-self:flex-start;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;padding:.25rem .7rem;border-radius:999px;border:1px solid var(--muted);color:var(--muted)}
+.badge.ok{border-color:var(--gold);color:var(--gold)}
+.split{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.status{font-family:var(--mono);font-size:.95rem;color:var(--gold);min-height:1.4em}
+.sticky{position:sticky;top:0;z-index:2;background:var(--bg);padding:1rem 0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){
+  html{font-size:13px}
+  .screen,.qwrap{padding:2rem 1.2rem}
+  .opts,.grid3{grid-template-columns:minmax(0,1fr)}
+  .title{font-size:3.2rem}
+  .title.xl{font-size:5rem}
+  .topbar{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+/* ---------- perguntas padrão ---------- */
+function P(q, o, c, m){ return {q:q, o:o, c:c, m:m}; }
+function X(q, c, m){
+  const o = ['[Alternativa errada]','[Alternativa errada]','[Alternativa errada]','[Alternativa errada]'];
+  o[c] = '[Resposta certa]';
+  return {q:q, o:o, c:c, m:m};
+}
+const ROUND1 = { t:'Alfândega da maioridade', qs:[
+  P('Com quantos anos é possível tirar a carteira de motorista (CNH) no Brasil?',['16 anos','18 anos','17 anos','21 anos'],1,'Agora é oficial: {nome} já pode entrar na fila do Detran. Que os cones estejam preparados!'),
+  P('No Brasil, a partir de que idade o jovem já pode votar, se quiser?',['14 anos','18 anos','16 anos','17 anos'],2,'O título de eleitor pode chegar cedo, mas a obrigação só vem depois…'),
+  P('E a partir de que idade o voto passa a ser obrigatório no Brasil?',['18 anos','16 anos','21 anos','25 anos'],0,'Aos 16 pode, aos 18 deve. Agora a opinião de {nome} também vale nas urnas.'),
+  P('Quantos dias, mais ou menos, alguém já viveu ao completar 18 anos?',['5.840','6.574','7.300','4.380'],1,'Mais de 6.500 dias de viagem até aqui. E a melhor parte do roteiro ainda nem começou.'),
+  P('Qual é o código do aeroporto do Galeão, no Rio de Janeiro?',['RIO','GAL','GIG','SDU'],2,'GIG, de Galeão. (SDU é o Santos Dumont, o aeroporto do centro do Rio.)'),
+  P('Qual é o aeroporto mais movimentado do Brasil?',['Guarulhos (SP)','Galeão (RJ)','Brasília (DF)','Congonhas (SP)'],0,'Guarulhos, em São Paulo: o maior portão de embarque do país.'),
+  P('Quantos estados tem o Brasil?',['27 estados','26 estados e o Distrito Federal','25 estados e o Distrito Federal','28 estados'],1,'São 26 estados e o DF: um país inteiro esperando as próximas viagens de {nome}.'),
+  P('De que cor é a capa do passaporte brasileiro atual?',['Verde','Vinho','Azul','Preto'],2,'Azul, desde 2015, o mesmo azul deste quiz. (Antes, a capa era verde.)'),
+  P('No avião, onde costuma ficar o assento 18A?',['No corredor','No meio','Na janela','Na saída de emergência'],2,'Na janela, claro: o melhor lugar para ver a vida adulta chegando.'),
+  P('Pelo Código Civil brasileiro, o que muda aos 18 anos?',['A pessoa pode praticar sozinha todos os atos da vida civil','Só passa a poder votar','Só passa a poder viajar sozinha','Nada muda'],0,'Contratos, viagens, decisões: a partir de agora, {nome} assina embaixo. Com responsabilidade!')
+]};
+const ROUND2 = { t:'Mochilão pelo Brasil', qs:[
+  P('Em que estado ficam os Lençóis Maranhenses?',['Ceará','Piauí','Maranhão','Bahia'],2,'O nome já entregava: Maranhão! Dunas e lagoas azuis esperando a primeira viagem de {nome}.'),
+  P('Em que estado brasileiro ficam as Cataratas do Iguaçu?',['Paraná','Santa Catarina','Mato Grosso do Sul','São Paulo'],0,'Foz do Iguaçu, no Paraná: um destino para ir com capa de chuva.'),
+  P('Em que ano Brasília foi inaugurada?',['1950','1964','1970','1960'],3,'Brasília nasceu em 1960. Uma capital planejada, como a vida adulta deveria ser (às vezes).'),
+  P('Qual é o maior estado do Brasil em área?',['Pará','Amazonas','Mato Grosso','Minas Gerais'],1,'O Amazonas é gigante: cabem vários países europeus dentro dele.'),
+  P('Em qual morro fica o Cristo Redentor?',['Pão de Açúcar','Morro da Urca','Corcovado','Dois Irmãos'],2,'No Corcovado, de braços abertos, como a família recebendo {nome} na vida adulta.'),
+  P('Qual é o maior rio que corre inteiramente em território brasileiro?',['Rio São Francisco','Rio Amazonas','Rio Paraná','Rio Tocantins'],0,'O Velho Chico! (O Amazonas é maior, mas nasce no Peru.)'),
+  P('A ilha de Fernando de Noronha pertence a qual estado?',['Rio Grande do Norte','Paraíba','Bahia','Pernambuco'],3,'Pernambuco! Um paraíso que fica de sugestão para a viagem de formatura.'),
+  P('Qual é o ponto mais alto do Brasil?',['Pico da Bandeira','Pico da Neblina','Monte Roraima','Pedra da Gávea'],1,'O Pico da Neblina, no Amazonas, com quase 3.000 metros. Lá de cima, a vida adulta parece pequena.')
+]};
+const ROUND3 = { t:'Manual de sobrevivência da vida adulta', qs:[
+  P('O que significa a sigla CPF?',['Certidão de Pessoa Física','Cadastro de Pessoas Físicas','Controle Pessoal Federal','Carteira de Pessoa Física'],1,'O número mais pedido da vida adulta. Melhor decorar logo!'),
+  P('Quando os homens precisam fazer o alistamento militar no Brasil?',['Aos 16 anos','Só se forem convocados','No ano em que completam 18 anos','Aos 21 anos'],2,'Esse compromisso chegou junto com o bolo, {nome}: alistamento no ano dos 18!'),
+  P('Qual categoria da CNH permite dirigir carro de passeio?',['A','B','C','D'],1,'Categoria A é moto, B é carro. As outras ficam para caminhão e ônibus.'),
+  P('Por quanto tempo vale a primeira habilitação, a Permissão para Dirigir?',['6 meses','1 ano','5 anos','10 anos'],1,'Um ano de teste: dirigir com cuidado agora vale a CNH definitiva depois.'),
+  P('Quantos dias de férias por ano tem quem trabalha com carteira assinada?',['15 dias','20 dias','30 dias','45 dias'],2,'Trinta dias de férias: é bom já ir sonhando com o destino.'),
+  P('O que é o 13º salário?',['Um bônus para quem nunca faltou','Um salário a mais pago no fim do ano','O salário do 13º mês de trabalho','Um desconto no imposto'],1,'O 13º é o melhor amigo das compras de Natal.'),
+  P('O que significa a sigla FGTS?',['Fundo de Garantia do Tempo de Serviço','Fundo Geral do Trabalho e Salário','Financiamento Garantido do Trabalhador','Fundo de Gastos com Trabalho e Saúde'],0,'Um dinheirinho guardado a cada mês de trabalho, que um dia faz diferença.'),
+  P('Qual número se liga para chamar o SAMU?',['190','193','192','199'],2,'192 é o SAMU. A polícia é 190 e os bombeiros, 193. Vale salvar no celular!'),
+  P('O que são juros compostos?',['Juros que só o banco cobra','Juros que rendem também sobre os juros anteriores','Juros cobrados uma única vez','Juros que diminuem com o tempo'],1,'Juros sobre juros: no investimento é ótimo, na fatura do cartão é um pesadelo.'),
+  P('Quem criou o Pix?',['A Caixa Econômica Federal','O Banco do Brasil','A Receita Federal','O Banco Central do Brasil'],3,'O Pix é do Banco Central. Agora só falta {nome} aprender a cobrar a galera que deve!')
+]};
+const DEFAULT = {
+  nome: 'Gustavo',
+  rounds: [ROUND1, ROUND2, ROUND3],
+  messages: [
+    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'},
+    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'},
+    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'},
+    {de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'}
+  ],
+  seconds: 30,
+  min: 5,
+  max: 20,
+  margem: 3
+};
+const KEY = 'quiz-passageiro-18-v4';
+const OLD_KEYS = ['quiz-passageiro-18-v3', 'quiz-passageiro-18-v2', 'quiz-passageiro-18-v1'];
+const LETTERS = ['A','B','C','D'];
+
+/* ---------- estado ---------- */
+let data = load();
+let G = null;
+let view = 'home';
+let timerId = null;
+let resetArmed = false;
+
+function clone(x){ return JSON.parse(JSON.stringify(x)); }
+function strip(r){ return {t:r.t, qs:r.qs.map(function(q){ return {q:q.q, o:q.o, c:q.c, m:q.m}; })}; }
+function load(){
+  try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (d && d.rounds) return Object.assign(clone(DEFAULT), d); } } catch(e){}
+  /* traz o que já foi preenchido nas versões anteriores: nome, recados e tempo */
+  try {
+    for (let i = 0; i < OLD_KEYS.length; i++){
+      const o = localStorage.getItem(OLD_KEYS[i]);
+      if (!o) continue;
+      const old = JSON.parse(o), d = clone(DEFAULT);
+      if (old.nome && old.nome !== '[NOME]') d.nome = old.nome;
+      if (old.messages) d.messages = old.messages;
+      if (old.seconds != null) d.seconds = old.seconds;
+      return d;
+    }
+  } catch(e){}
+  return clone(DEFAULT);
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function sub(s){ return String(s || '').replace(/\{nome\}/g, data.nome || ''); }
+function filled(s){ return !!(s && s.trim() && !/\[.*\]/.test(s)); }
+function ready(q){ return filled(q.q) && q.o.every(filled); }
+function msgReady(m){ return filled(m.de) && filled(m.t); }
+function readyTotal(){ let n = 0; data.rounds.forEach(function(r){ r.qs.forEach(function(q){ if (ready(q)) n++; }); }); return n; }
+function pendingTotal(){ let n = 0; data.rounds.forEach(function(r){ r.qs.forEach(function(q){ if (!ready(q)) n++; }); }); return n; }
+
+/* ---------- dinheiro ---------- */
+function rules(total){
+  const min = Math.max(0, +data.min || 0);
+  const max = Math.max(min, +data.max || 0);
+  const margem = Math.max(0, Math.min(+data.margem || 0, Math.max(0, total - 1)));
+  const need = Math.max(1, total - margem);
+  return {min:min, max:max, margem:margem, need:need};
+}
+function euros(hits, total){
+  const r = rules(total);
+  const v = r.min + (r.max - r.min) * Math.min(1, hits / r.need);
+  return Math.round(v * 2) / 2; /* arredonda para 0,50 */
+}
+function fmt(v){
+  const s = (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+  return (s.slice(-3) === ',00' ? s.slice(0, -3) : s) + ' €';
+}
+
+function route(){
+  return '<svg class="route" viewBox="0 0 936 120" aria-hidden="true">' +
+    '<path d="M24 104 Q468 -36 912 104" fill="none" stroke="#D4AF5A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16"></path>' +
+    '<circle cx="24" cy="104" r="8" fill="#D4AF5A"></circle><circle cx="912" cy="104" r="8" fill="none" stroke="#D4AF5A" stroke-width="4"></circle>' +
+    '<g transform="translate(442 8) scale(1.1)"><path transform="rotate(90 24 24)" d="M24 4 C26 4 27 6 27 9 V19 L42 27 V31 L27 26 V36 L32 40 V43 L24 41 L16 43 V40 L21 36 V26 L6 31 V27 L21 19 V9 C21 6 22 4 24 4 Z" fill="#D4AF5A"></path></g></svg>';
+}
+function ruleBox(total){
+  const r = rules(total);
+  return '<div class="rule"><div><b>' + fmt(r.min) + '</b><span>garantido</span></div>' +
+    '<div><b>' + fmt(r.max) + '</b><span>prêmio máximo</span></div>' +
+    '<div><b>' + r.margem + '</b><span>' + (r.margem === 1 ? 'erro permitido' : 'erros permitidos') + '</span></div></div>';
+}
+
+/* ---------- telas ---------- */
+const app = document.getElementById('app');
+
+function render(){
+  if (view === 'home') return home();
+  if (view === 'setup') return setup();
+  if (view === 'edit') return editor();
+  if (view === 'game') return game();
+}
+
+function home(){
+  const n = readyTotal(), p = pendingTotal();
+  app.innerHTML =
+    '<section class="screen">' + route() +
+    '<p class="label">Controle de imigração · Voo 18</p>' +
+    '<h1 class="title">Câmbio da<br>vida adulta</h1>' +
+    '<p class="body">Passageiro: <strong style="color:var(--cream)">' + esc(data.nome) + '</strong>. Cada resposta certa enche o seu cofre de viagem. No final, o que estiver no cofre vira o seu presente.</p>' +
+    ruleBox(n) +
+    '<div class="row"><button class="btn primary" data-act="setup" data-primary>Começar o embarque</button>' +
+    '<button class="btn" data-act="edit">Editar perguntas e recados</button>' +
+    '<button class="btn ghost" data-act="fs">Tela cheia</button></div>' +
+    '<p class="hint">' + n + ' perguntas prontas' + (p ? ' · ' + p + ' esperando as respostas' : '') + '</p>' +
+    '</section>';
+}
+
+function setupFields(prefix){
+  const secs = [20, 30, 45, 60, 0].map(function(s){
+    return '<option value="' + s + '"' + (data.seconds === s ? ' selected' : '') + '>' + (s ? s + ' segundos' : 'Sem cronômetro') + '</option>';
+  }).join('');
+  return '<div class="field"><label for="' + prefix + 'nome">Nome do aniversariante</label><input type="text" id="' + prefix + 'nome" data-bind="nome" value="' + esc(data.nome) + '"></div>' +
+    '<div class="field"><label for="' + prefix + 'secs">Tempo por pergunta</label><select id="' + prefix + 'secs" data-bind="seconds">' + secs + '</select></div>' +
+    '<div class="grid3">' +
+    '<div class="field"><label for="' + prefix + 'min">Valor mínimo (€)</label><input type="number" min="0" step="0.5" id="' + prefix + 'min" data-bind="min" value="' + esc(data.min) + '"></div>' +
+    '<div class="field"><label for="' + prefix + 'max">Valor máximo (€)</label><input type="number" min="0" step="0.5" id="' + prefix + 'max" data-bind="max" value="' + esc(data.max) + '"></div>' +
+    '<div class="field"><label for="' + prefix + 'mg">Erros permitidos</label><input type="number" min="0" step="1" id="' + prefix + 'mg" data-bind="margem" value="' + esc(data.margem) + '"></div>' +
+    '</div><p class="body" id="' + prefix + 'expl" style="font-size:1rem">' + explain() + '</p>';
+}
+function explain(){
+  const n = readyTotal(), r = rules(n);
+  if (!n) return 'Ainda não há perguntas prontas.';
+  const step = (r.max - r.min) / r.need;
+  return 'Com ' + n + ' perguntas prontas: o cofre começa com ' + fmt(r.min) + ' e cada acerto vale cerca de ' + fmt(Math.round(step * 100) / 100) +
+    '. Acertando ' + r.need + ' ou mais (ou seja, errando até ' + r.margem + '), ele ganha o máximo de ' + fmt(r.max) + '. O valor final é arredondado para 0,50 €.';
+}
+
+function setup(){
+  app.innerHTML =
+    '<section class="panel"><h2>Check-in do passageiro</h2>' +
+    '<div class="card">' + setupFields('s') + '</div>' +
+    '<p class="status" id="st"></p>' +
+    '<div class="row" style="justify-content:flex-start"><button class="btn primary" data-act="start">Embarcar</button><button class="btn ghost" data-act="home">Voltar</button></div>' +
+    '</section>';
+}
+
+function editor(){
+  let h = '<section class="panel"><div class="sticky split"><h2>Editar perguntas e recados</h2>' +
+    '<div class="row"><button class="btn small primary" data-act="home">Concluir</button></div></div>' +
+    '<p class="body" style="font-size:1.1rem">Escreva <strong>{nome}</strong> onde quiser que apareça o nome do aniversariante. Marque a bolinha da resposta certa. Tudo que estiver entre [colchetes] fica fora do jogo até ser preenchido. As mudanças ficam salvas neste navegador.</p>' +
+    '<div class="card">' + setupFields('e') + '</div>';
+  data.rounds.forEach(function(rd, ri){
+    h += '<h3>Rodada ' + (ri + 1) + '</h3><div class="card"><div class="field"><label for="rt' + ri + '">Nome da rodada</label><input type="text" id="rt' + ri + '" data-r="' + ri + '" data-f="t" value="' + esc(rd.t) + '"></div></div>';
+    rd.qs.forEach(function(q, qi){
+      const id = ri + '-' + qi;
+      h += '<div class="card"><div class="split"><span class="flabel">Pergunta ' + (qi + 1) + '</span><span class="badge' + (ready(q) ? ' ok' : '') + '" id="b' + id + '">' + (ready(q) ? 'PRONTA' : 'FALTA PREENCHER') + '</span></div>' +
+        '<div class="field"><label for="q' + id + '">Pergunta</label><input type="text" id="q' + id + '" data-r="' + ri + '" data-q="' + qi + '" data-f="q" value="' + esc(q.q) + '"></div>' +
+        '<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem"><legend class="flabel" style="margin-bottom:.4rem">Alternativas (marque a certa)</legend>';
+      q.o.forEach(function(o, k){
+        h += '<div class="optrow"><input type="radio" name="c' + id + '" id="c' + id + '-' + k + '" aria-label="Alternativa ' + LETTERS[k] + ' é a certa" data-r="' + ri + '" data-q="' + qi + '" data-f="c" value="' + k + '"' + (q.c === k ? ' checked' : '') + '>' +
+          '<label for="c' + id + '-' + k + '" class="flabel" style="width:1.4rem">' + LETTERS[k] + '</label>' +
+          '<input type="text" aria-label="Texto da alternativa ' + LETTERS[k] + '" data-r="' + ri + '" data-q="' + qi + '" data-f="o' + k + '" value="' + esc(o) + '"></div>';
+      });
+      h += '</fieldset><div class="field"><label for="m' + id + '">Mensagem ao revelar a resposta</label><textarea id="m' + id + '" data-r="' + ri + '" data-q="' + qi + '" data-f="m">' + esc(q.m) + '</textarea></div>' +
+        '<button class="btn small ghost" data-act="delq" data-r="' + ri + '" data-q="' + qi + '" style="align-self:flex-start">Apagar pergunta</button></div>';
+    });
+    h += '<button class="btn small" data-act="addq" data-r="' + ri + '" style="align-self:flex-start">Adicionar pergunta na rodada ' + (ri + 1) + '</button>';
+  });
+  h += '<h3>Mensagens de bordo (recados no final)</h3>';
+  data.messages.forEach(function(m, mi){
+    h += '<div class="card"><div class="field"><label for="md' + mi + '">De quem é</label><input type="text" id="md' + mi + '" data-mi="' + mi + '" data-f="de" value="' + esc(m.de) + '"></div>' +
+      '<div class="field"><label for="mt' + mi + '">Recado</label><textarea id="mt' + mi + '" data-mi="' + mi + '" data-f="t">' + esc(m.t) + '</textarea></div>' +
+      '<button class="btn small ghost" data-act="delm" data-i="' + mi + '" style="align-self:flex-start">Apagar recado</button></div>';
+  });
+  h += '<button class="btn small" data-act="addm" style="align-self:flex-start">Adicionar recado</button>' +
+    '<h3>Backup</h3><div class="card"><p class="body" style="font-size:1rem">Para passar o quiz num aparelho diferente do que você usou para preencher: aqui, clique em “Copiar backup”; no outro aparelho, cole o texto na caixa abaixo e clique em “Aplicar backup”.</p>' +
+    '<div class="row" style="justify-content:flex-start"><button class="btn small" data-act="copy">Copiar backup</button><button class="btn small" data-act="apply">Aplicar backup</button>' +
+    '<button class="btn small ghost" data-act="reset">' + (resetArmed ? 'Clique de novo para confirmar' : 'Voltar às perguntas originais') + '</button></div>' +
+    '<label class="flabel" for="bk">Texto do backup</label><textarea id="bk" style="min-height:7rem;font-family:var(--mono);font-size:.85rem"></textarea><p class="status" id="st"></p></div>' +
+    '</section>';
+  app.innerHTML = h;
+}
+
+/* ---------- jogo ---------- */
+function start(){
+  const rounds = data.rounds.map(function(r){ return {t:r.t, qs:r.qs.filter(ready)}; }).filter(function(r){ return r.qs.length; });
+  const st = document.getElementById('st');
+  if (!rounds.length){ if (st) st.textContent = 'Nenhuma pergunta pronta ainda. Preencha as respostas em “Editar perguntas e recados”.'; return; }
+  if (!(+data.max >= +data.min)){ if (st) st.textContent = 'O valor máximo precisa ser maior que o mínimo.'; return; }
+  let total = 0; rounds.forEach(function(r){ total += r.qs.length; });
+  G = {rounds:rounds, total:total, hits:0, done:0, ri:0, qi:0, phase:'intro', pick:null, mi:0, msgs:data.messages.filter(msgReady)};
+  view = 'game';
+  render();
+}
+
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+function startTimer(){
+  stopTimer();
+  if (!data.seconds) return;
+  G.left = data.seconds;
+  paintTimer();
+  timerId = setInterval(function(){
+    G.left = Math.max(0, G.left - 1);
+    paintTimer();
+    if (G.left === 0) stopTimer();
+  }, 1000);
+}
+function paintTimer(){
+  const t = document.getElementById('timer');
+  if (!t) return;
+  const C = 276.46;
+  t.querySelector('circle.fg').setAttribute('stroke-dashoffset', (C * (1 - G.left / data.seconds)).toFixed(1));
+  t.querySelector('span').textContent = G.left;
+  t.classList.toggle('out', G.left === 0);
+  t.setAttribute('aria-label', G.left === 0 ? 'Tempo esgotado' : G.left + ' segundos restantes');
+}
+function vault(bump){
+  return '<div class="vault' + (bump ? ' bump' : '') + '"><span>COFRE</span><b>' + fmt(euros(G.hits, G.total)) + '</b></div>';
+}
+
+function game(){
+  const r = G.rounds[G.ri];
+  if (G.phase === 'intro'){
+    app.innerHTML = '<section class="screen">' + route() +
+      '<p class="label">Rodada ' + (G.ri + 1) + ' de ' + G.rounds.length + '</p>' +
+      '<h1 class="title">' + esc(sub(r.t)) + '</h1>' +
+      '<p class="body">' + r.qs.length + (r.qs.length === 1 ? ' pergunta' : ' perguntas') + ' · no cofre até agora: <strong style="color:var(--gold)">' + fmt(euros(G.hits, G.total)) + '</strong></p>' +
+      (G.ri === 0 ? ruleBox(G.total) : '') +
+      '<div class="row"><button class="btn primary" data-act="go" data-primary>Começar a rodada</button></div>' +
+      '<p class="hint">Espaço: avançar</p></section>';
+    return;
+  }
+  if (G.phase === 'q' || G.phase === 'reveal'){
+    const q = r.qs[G.qi];
+    const rev = G.phase === 'reveal';
+    let opts = '';
+    q.o.forEach(function(o, k){
+      let cls = '';
+      if (rev) cls = k === q.c ? ' right' : (k === G.pick ? ' miss' : ' wrong');
+      else if (k === G.pick) cls = ' picked';
+      const inner = '<span class="lt">' + LETTERS[k] + '</span><span>' + esc(sub(o)) + '</span>';
+      opts += rev ? '<div class="opt' + cls + '">' + inner + '</div>'
+                  : '<button class="opt' + cls + '" data-act="pick" data-i="' + k + '" aria-pressed="' + (k === G.pick) + '">' + inner + '</button>';
+    });
+    const timer = data.seconds ? '<div class="timer" id="timer" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(212,175,90,.2)" stroke-width="7"></circle><circle class="fg" cx="50" cy="50" r="44" fill="none" stroke="#D4AF5A" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"></circle></svg><span>' + data.seconds + '</span></div>' : '';
+    let bottom;
+    if (rev){
+      const ok = G.pick === q.c;
+      bottom = '<p class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Acertou! O cofre encheu um pouco mais.' : (G.pick === null ? 'Sem resposta… o cofre continua igual.' : 'Errou… o cofre continua igual.')) + '</p>' +
+        '<div class="msgcard"><div class="stamp" aria-hidden="true">VISTO<b>18</b>OK</div><p>' + esc(sub(q.m)) + '</p></div>' +
+        '<div class="bottom"><button class="btn primary" data-act="next" data-primary>Próxima</button></div>';
+    } else {
+      bottom = '<div class="bottom"><button class="btn primary" data-act="confirm" data-primary>' + (G.pick === null ? 'Revelar sem responder' : 'Confirmar resposta') + '</button></div>';
+    }
+    app.innerHTML = '<section class="qwrap">' +
+      '<div class="topbar"><p class="label">Rodada ' + (G.ri + 1) + ' · ' + esc(sub(r.t)) + ' · Pergunta ' + (G.qi + 1) + ' de ' + r.qs.length + '</p>' +
+      '<div class="right">' + vault(rev && G.pick === q.c) + timer + '</div></div>' +
+      '<h1 class="qtext">' + esc(sub(q.q)) + '</h1>' +
+      '<div class="opts">' + opts + '</div>' + bottom +
+      '<p class="hint" style="text-align:center">' + (rev ? 'Espaço: próxima' : 'Teclas A, B, C, D (ou 1 a 4): escolher · Espaço: confirmar') + '</p></section>';
+    if (!rev){ if (G.left == null || G.fresh) { G.fresh = false; startTimer(); } else paintTimer(); }
+    else stopTimer();
+    return;
+  }
+  if (G.phase === 'score'){
+    app.innerHTML = '<section class="screen"><p class="label">Escala técnica · fim da rodada ' + (G.ri + 1) + '</p>' +
+      '<h1 class="title md">No cofre até agora</h1>' +
+      '<p class="title xl" style="color:var(--cream)">' + fmt(euros(G.hits, G.total)) + '</p>' +
+      '<p class="body">' + G.hits + ' ' + (G.hits === 1 ? 'acerto' : 'acertos') + ' em ' + G.done + ' perguntas</p>' +
+      '<div class="row"><button class="btn primary" data-act="after" data-primary>' + (G.ri === G.rounds.length - 1 ? 'Abrir o cofre' : 'Próxima rodada') + '</button></div></section>';
+    return;
+  }
+  if (G.phase === 'final'){
+    const v = euros(G.hits, G.total), r2 = rules(G.total);
+    const top = v >= r2.max;
+    app.innerHTML = '<section class="screen">' + route() + '<p class="label">Câmbio da vida adulta · cofre aberto</p>' +
+      '<h1 class="title md">' + (top ? 'Prêmio máximo!' : 'Seu presente') + '</h1>' +
+      '<p class="title xl" style="color:var(--cream)">' + fmt(v) + '</p>' +
+      '<p class="body">' + esc(data.nome) + ' acertou ' + G.hits + ' de ' + G.total + ' perguntas.' + (top ? ' Passaporte carimbado com louvor!' : ' Boa viagem com esse reforço no bolso!') + '</p>' +
+      '<div class="row"><button class="btn primary" data-act="tomsgs" data-primary>' + (G.msgs.length ? 'Mensagens de bordo' : 'Encerrar') + '</button></div></section>';
+    return;
+  }
+  if (G.phase === 'msg'){
+    const m = G.msgs[G.mi];
+    app.innerHTML = '<section class="screen"><p class="label">Mensagem de bordo ' + (G.mi + 1) + ' de ' + G.msgs.length + '</p>' +
+      '<p class="quote">“' + esc(sub(m.t)) + '”</p><p class="from">— ' + esc(sub(m.de)) + '</p>' +
+      '<div class="row"><button class="btn primary" data-act="nextmsg" data-primary>' + (G.mi < G.msgs.length - 1 ? 'Próxima mensagem' : 'Encerrar') + '</button></div></section>';
+    return;
+  }
+  if (G.phase === 'end'){
+    app.innerHTML = '<section class="screen">' + route() + '<p class="label">Voo 18 · Destino: Vida Adulta</p>' +
+      '<h1 class="title">Boa viagem,<br>' + esc(data.nome) + '!</h1>' +
+      '<p class="es" style="font-size:2rem;color:var(--cream)">Bem-vindo à vida adulta!</p>' +
+      '<div class="row"><button class="btn ghost" data-act="home" data-primary>Voltar ao início</button></div></section>';
+  }
+}
+
+function act(a, el){
+  if (a === 'home'){ stopTimer(); G = null; view = 'home'; resetArmed = false; render(); return; }
+  if (a === 'setup'){ view = 'setup'; render(); return; }
+  if (a === 'edit'){ view = 'edit'; resetArmed = false; render(); return; }
+  if (a === 'fs'){
+    try { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+    return;
+  }
+  if (a === 'start'){ start(); return; }
+  if (a === 'go'){ G.phase = 'q'; G.pick = null; G.fresh = true; render(); return; }
+  if (a === 'pick'){ if (G.phase !== 'q') return; G.pick = +el.dataset.i; render(); return; }
+  if (a === 'confirm'){
+    const q = G.rounds[G.ri].qs[G.qi];
+    G.done++;
+    if (G.pick === q.c) G.hits++;
+    G.phase = 'reveal'; render(); return;
+  }
+  if (a === 'next'){
+    G.qi++; G.pick = null;
+    if (G.qi >= G.rounds[G.ri].qs.length) G.phase = 'score'; else { G.phase = 'q'; G.fresh = true; }
+    render(); return;
+  }
+  if (a === 'after'){
+    if (G.ri < G.rounds.length - 1){ G.ri++; G.qi = 0; G.phase = 'intro'; } else G.phase = 'final';
+    render(); return;
+  }
+  if (a === 'tomsgs'){ if (G.msgs.length){ G.phase = 'msg'; G.mi = 0; } else G.phase = 'end'; render(); return; }
+  if (a === 'nextmsg'){ if (G.mi < G.msgs.length - 1) G.mi++; else G.phase = 'end'; render(); return; }
+  if (a === 'addq'){ data.rounds[+el.dataset.r].qs.push(X('[Nova pergunta]', 0, '[Mensagem ao revelar]')); save(); render(); return; }
+  if (a === 'delq'){ data.rounds[+el.dataset.r].qs.splice(+el.dataset.q, 1); save(); render(); return; }
+  if (a === 'addm'){ data.messages.push({de:'[Nome do convidado]', t:'[Escreva aqui uma mensagem de bordo para {nome}]'}); save(); render(); return; }
+  if (a === 'delm'){ data.messages.splice(+el.dataset.i, 1); save(); render(); return; }
+  if (a === 'copy'){
+    const txt = JSON.stringify(data);
+    const bk = document.getElementById('bk'), st = document.getElementById('st');
+    bk.value = txt;
+    try {
+      navigator.clipboard.writeText(txt).then(function(){ st.textContent = 'Backup copiado. Agora cole no outro aparelho.'; },
+        function(){ bk.select(); st.textContent = 'Não consegui copiar sozinho: o texto está na caixa, selecionado. Copie com Ctrl+C.'; });
+    } catch(e){ bk.select(); st.textContent = 'O texto está na caixa, selecionado. Copie com Ctrl+C.'; }
+    return;
+  }
+  if (a === 'apply'){
+    const st = document.getElementById('st');
+    try {
+      const d = JSON.parse(document.getElementById('bk').value);
+      if (!d || !d.rounds) throw new Error();
+      data = Object.assign(clone(DEFAULT), d); save(); render();
+      document.getElementById('st').textContent = 'Backup aplicado.';
+    } catch(e){ st.textContent = 'Esse texto não parece um backup do quiz.'; }
+    return;
+  }
+  if (a === 'reset'){
+    if (!resetArmed){ resetArmed = true; render(); return; }
+    resetArmed = false; data = clone(DEFAULT); save(); render(); return;
+  }
+}
+
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if (el) act(el.dataset.act, el);
+});
+
+function refreshExplain(){
+  ['sexpl', 'eexpl'].forEach(function(id){ const el = document.getElementById(id); if (el) el.textContent = explain(); });
+}
+function onEdit(e){
+  const el = e.target;
+  const b = el.dataset.bind;
+  if (b === 'nome'){ data.nome = el.value; save(); return; }
+  if (b === 'seconds'){ data.seconds = +el.value; save(); return; }
+  if (b === 'min' || b === 'max' || b === 'margem'){
+    const v = parseFloat(String(el.value).replace(',', '.'));
+    if (!isNaN(v)) { data[b] = b === 'margem' ? Math.max(0, Math.round(v)) : Math.max(0, v); save(); refreshExplain(); }
+    return;
+  }
+  if (el.dataset.mi !== undefined){ data.messages[+el.dataset.mi][el.dataset.f] = el.value; save(); return; }
+  if (el.dataset.r === undefined) return;
+  const rd = data.rounds[+el.dataset.r];
+  if (el.dataset.q === undefined){ rd[el.dataset.f] = el.value; save(); return; }
+  const q = rd.qs[+el.dataset.q], f = el.dataset.f;
+  if (f === 'c'){ if (el.checked) q.c = +el.value; }
+  else if (/^o\d$/.test(f)) q.o[+f.slice(1)] = el.value;
+  else q[f] = el.value;
+  save();
+  const badge = document.getElementById('b' + el.dataset.r + '-' + el.dataset.q);
+  if (badge){ const ok = ready(q); badge.className = 'badge' + (ok ? ' ok' : ''); badge.textContent = ok ? 'PRONTA' : 'FALTA PREENCHER'; }
+  refreshExplain();
+}
+document.addEventListener('input', onEdit);
+document.addEventListener('change', onEdit);
+
+document.addEventListener('keydown', function(e){
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+  if (view !== 'game' && view !== 'home') return;
+  if (view === 'game' && G && G.phase === 'q'){
+    const k = e.key.toUpperCase();
+    let i = LETTERS.indexOf(k);
+    if (i < 0 && /^[1-4]$/.test(k)) i = +k - 1;
+    if (i >= 0){ e.preventDefault(); G.pick = i; render(); return; }
+  }
+  if (e.key === ' ' || e.key === 'Enter'){
+    const p = document.querySelector('[data-primary]');
+    if (p){ e.preventDefault(); p.click(); }
+  }
+});
+
+render();
+</script>
+</body>
+</html>
